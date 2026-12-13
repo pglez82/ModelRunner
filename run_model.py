@@ -90,6 +90,7 @@ def build_command(cfg, config):
     ngl = cfg.get("ngl", config.get("default_ngl", "999"))
     ctk = cfg.get("ctk", config.get("default_ctk", "q8_0"))
     ctv = cfg.get("ctv", config.get("default_ctv", "q8_0"))
+    ub = cfg.get("ub", config.get("default_ub","512"))
     load_mode = cfg.get("load_mode", config.get("load_mode", "auto"))
 
     cmd = [
@@ -104,7 +105,8 @@ def build_command(cfg, config):
         "-m", str(model_dir / cfg["model"]),
         "-fa", "on",
         "-ctk", str(ctk),
-        "-ctv", str(ctv)
+        "-ctv", str(ctv),
+        "-ub", str(ub)
     ]
 
     threads = cfg.get("threads", config.get("threads"))
@@ -130,6 +132,9 @@ def build_command(cfg, config):
     if cfg.get("mtp", False) or "model-draft" in cfg:
         spec_n_max = cfg.get("spec_draft_n_max", 3)
         cmd += ["--spec-type", "draft-mtp", "--spec-draft-n-max", str(spec_n_max)]
+
+    # Extra llama.cpp arguments, merged from the model config and the machine config.
+    cmd += cfg.get("extra_args", config.get("extra_args", []))
 
     return cmd
 
