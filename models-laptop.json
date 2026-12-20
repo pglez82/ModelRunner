@@ -54,7 +54,7 @@
     "ctv": "q8_0",
     "ub": 1024,
     "context": 128000,
-    "port": 8080
+    "port": 8081
   },
   {
     "name": "Quen2.5-Coder-1.5b",
